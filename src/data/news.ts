@@ -14,6 +14,22 @@ export const formatNewsMonthYear = (date: string) => {
 
 const rawNewsItems: NewsItem[] = [
   {
+    date: 'December 2026',
+    sortDate: '2026-12-18',
+    label: 'Paper accepted',
+    title: 'Learning Subset-Shared Invariances for Domain Generalization with Mixture-of-Experts accepted at ICLR 2027',
+    summary: 'The paper has been accepted to ICLR 2027. It uses specialized experts to learn predictive patterns shared by different subsets of training domains, helping the model generalize to unseen domains without forcing all training domains to share the same representation.',
+    link: 'https://arxiv.org/abs/2606.25665',
+  },
+  {
+    date: 'December 2026',
+    sortDate: '2026-12-18',
+    label: 'Paper accepted',
+    title: 'PRISM accepted at ICLR 2027',
+    summary: 'PRISM has been accepted to ICLR 2027. The benchmark evaluates human and LLM peer reviews across four dimensions: depth of analysis, novelty assessment, flaw identification, and constructiveness.',
+    link: 'https://arxiv.org/abs/2605.26730',
+  },
+  {
     date: 'October 2026',
     sortDate: '2026-10-26',
     label: 'Paper accepted',

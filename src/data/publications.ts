@@ -115,6 +115,28 @@ const publicationFigures: Record<string, string> = {
 
 export const publications: Publication[] = [
   {
+    title: 'Learning Subset-Shared Invariances for Domain Generalization with Mixture-of-Experts',
+    authors: ['Tien-Hung Nguyen','Tien-Dat Tran','Dr. Minh-Duong Nguyen','Kok-Seng Wong'],
+    year: 2027,
+    venue: 'ICLR 2027',
+    status: 'accepted',
+    type: 'conference',
+    sortDate: '2026-12-18',
+    tags: ['Domain generalization','Mixture of experts'],
+    links: [{'label':'arXiv','url':'https://arxiv.org/abs/2606.25665'}],
+  },
+  {
+    title: 'PRISM: A Multi-Dimensional Benchmark for Evaluating LLM Peer Reviewers',
+    authors: ['Ngoc Phan','Toan Huynh','Tran Khanh Thanh','Duy A. Nguyen','Nguyen Pham Tuan Anh','Thanh Nguyen','Nitesh V. Chawla','Prof. Wray Buntine','Prof. Kok-Seng Wong','Prof. Khoa D. Doan','Prof. Binh T. Nguyen'],
+    year: 2027,
+    venue: 'ICLR 2027',
+    status: 'accepted',
+    type: 'conference',
+    sortDate: '2026-12-18',
+    tags: ['Large language models','Peer review','Benchmark'],
+    links: [{'label':'arXiv','url':'https://arxiv.org/abs/2605.26730'},{'label':'Project','url':'https://prism-benchmark.github.io/'}],
+  },
+  {
     title: 'Privacy-Preserving Spatial Scan Alert-Window Release for Prospective Infectious Disease Surveillance',
     authors: ['Viet Hung Pham', 'Dr. Hien T. T. Ngo', 'Prof. Thanh H. Nguyen', 'Prof. Andrew W. Taylor-Robinson', 'Prof. Kok-Seng Wong'],
     venue: 'RIVF',
