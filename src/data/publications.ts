@@ -82,6 +82,8 @@ const venueYearMetrics: Record<string, PublicationVenueMetric> = {
 };
 
 const publicationFigures: Record<string, string> = {
+  'Learning Subset-Shared Invariances for Domain Generalization with Mixture-of-Experts': '/publications/figures/subset-shared-messi-iclr2027.png',
+  'PRISM: A Multi-Dimensional Benchmark for Evaluating LLM Peer Reviewers': '/publications/figures/prism-overview-iclr2027.png',
   'Clean-Label Physical Backdoor Attacks with Data Distillation': '/publications/figures/clean-label-backdoor.png',
   'HFedATM: Hierarchical Federated Domain Generalization via Optimal Transport and Regularized Mean Aggregation': '/publications/figures/hfed-atm.png',
   'Onboarding Without Forgetting: Hypernetwork Personalization with Data-Free Replay for Personalized Federated Learning': '/publications/figures/onboarding-without-forgetting.png',
