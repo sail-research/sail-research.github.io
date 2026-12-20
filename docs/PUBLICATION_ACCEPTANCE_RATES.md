@@ -4,6 +4,7 @@ Verified on 20 December 2026. The publication page uses `src/data/acceptance-rat
 
 | Venue and scope | Rate | Organizer source / notes |
 | --- | --- | --- |
+| AAAI 2027, Main Technical Track | 13.2% | [Sogang University](https://ee.sogang.ac.kr/eng/community/notice02.php?code=news_en&idx=2917&m=v&pNo=1) reports 5,545 accepted out of 42,024 submissions. The user confirmed on 20 December 2026 that the Autoscaler paper belongs to this track. |
 | ICLR 2027, conference | ~24% | [University of Seoul research lab](https://cida.uos.ac.kr/2026/12/17/ICLR-2027-TTFS-Transformer-conversion-accepted.html) reports approximately 24% of nearly 45,000 submissions. This is a preliminary rounded figure; an organizer-published fact sheet was not located as of 20 December 2026. [OpenReview-based statistics](https://iclr-2027-decisions.pages.dev/) use a different, incomplete public-submission denominator and should not be substituted. Applied specifically to the two ICLR 2027 papers. |
 | BMVC 2026, conference | 28% | [BMVA statistics](https://www.bmva.org/bmvc/statistics/), reported rounded by the organizer. |
 | CVPR 2026, main conference | 25.4% | [Conference program](https://media.eventhosts.cc/Conferences/CVPR2026/CVPR_main_conf_2026_15.pdf#page=3), 4,089 accepted out of 16,092 valid submissions. |
@@ -20,7 +21,6 @@ Verified on 20 December 2026. The publication page uses `src/data/acceptance-rat
 
 ## Not displayed pending verification
 
-- AAAI 2027: [L3S reports](https://www.l3s.de/two-l3s-papers-accepted-for-aaai-2027/) 13.2% (5,545 / 42,024) for its main technical track, but the available SAIL record does not specify the paper's track, and an organizer-published statistic was not located. Confirm the acceptance letter/track before applying it.
 - AAAI 2026: [DFKI reports](https://iml.dfki.de/news/two-iml-contributions-to-aaai-2026/) 17.6% (4,167 / 23,680), but an organizer-published final statistic and the paper's exact track still need confirmation.
 - ICML 2026: [UCL reports](https://www.ucl.ac.uk/engineering/news/papers-accepted-icml-2026) 26.6% (6,352 / 23,918), while an [ICML account post](https://www.linkedin.com/posts/icmlconf_icml2026-icml2026-activity-7480284281848741888-a9np) states 6,552 accepted alongside 26.6%; reconcile the conflicting counts and confirm the paper's track.
 - ECCV 2026: reported accepted counts differ between sources (2,834 and 2,883). Locate an authoritative final statistic before displaying a rate.

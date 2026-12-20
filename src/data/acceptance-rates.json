@@ -1,4 +1,5 @@
 [
+  {"venue":"AAAI 2027","year":2027,"title":"Stabilizing Autoscaler Retraining under Retry Feedback with Damping and Variance-Sized Headroom","track":"Main Technical Track","rate":"13.2%","source":"https://ee.sogang.ac.kr/eng/community/notice02.php?code=news_en&idx=2917&m=v&pNo=1"},
   {"venue":"ICLR 2027","year":2027,"title":"Learning Subset-Shared Invariances for Domain Generalization with Mixture-of-Experts","track":"Conference","rate":"~24%","source":"https://cida.uos.ac.kr/2026/12/17/ICLR-2027-TTFS-Transformer-conversion-accepted.html"},
   {"venue":"ICLR 2027","year":2027,"title":"PRISM: A Multi-Dimensional Benchmark for Evaluating LLM Peer Reviewers","track":"Conference","rate":"~24%","source":"https://cida.uos.ac.kr/2026/12/17/ICLR-2027-TTFS-Transformer-conversion-accepted.html"},
   {"venue":"BMVC 2026","year":2026,"track":"Conference","rate":"28%","source":"https://www.bmva.org/bmvc/statistics/"},
