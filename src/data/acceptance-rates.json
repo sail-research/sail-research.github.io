@@ -1,4 +1,6 @@
 [
+  {"venue":"ICLR 2027","year":2027,"title":"Learning Subset-Shared Invariances for Domain Generalization with Mixture-of-Experts","track":"Conference","rate":"~24%","source":"https://cida.uos.ac.kr/2026/12/17/ICLR-2027-TTFS-Transformer-conversion-accepted.html"},
+  {"venue":"ICLR 2027","year":2027,"title":"PRISM: A Multi-Dimensional Benchmark for Evaluating LLM Peer Reviewers","track":"Conference","rate":"~24%","source":"https://cida.uos.ac.kr/2026/12/17/ICLR-2027-TTFS-Transformer-conversion-accepted.html"},
   {"venue":"BMVC 2026","year":2026,"track":"Conference","rate":"28%","source":"https://www.bmva.org/bmvc/statistics/"},
   {"venue":"CVPR 2026","year":2026,"track":"Main conference","rate":"25.4%","source":"https://media.eventhosts.cc/Conferences/CVPR2026/CVPR_main_conf_2026_15.pdf#page=3"},
   {"venue":"NeurIPS 2026","year":2026,"title":"HERO: A Heterogeneity-Aware Benchmark Library for Federated Continual Learning","track":"Evaluations & Datasets","rate":"25.8%","source":"https://media.neurips.cc/Conferences/NeurIPS2026/press/NeurIPS2026-Fact_Sheet.pdf#page=2"},

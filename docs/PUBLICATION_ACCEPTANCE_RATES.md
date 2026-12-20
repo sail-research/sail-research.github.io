@@ -4,6 +4,7 @@ Verified on 20 December 2026. The publication page uses `src/data/acceptance-rat
 
 | Venue and scope | Rate | Organizer source / notes |
 | --- | --- | --- |
+| ICLR 2027, conference | ~24% | [University of Seoul research lab](https://cida.uos.ac.kr/2026/12/17/ICLR-2027-TTFS-Transformer-conversion-accepted.html) reports approximately 24% of nearly 45,000 submissions. This is a preliminary rounded figure; an organizer-published fact sheet was not located as of 20 December 2026. [OpenReview-based statistics](https://iclr-2027-decisions.pages.dev/) use a different, incomplete public-submission denominator and should not be substituted. Applied specifically to the two ICLR 2027 papers. |
 | BMVC 2026, conference | 28% | [BMVA statistics](https://www.bmva.org/bmvc/statistics/), reported rounded by the organizer. |
 | CVPR 2026, main conference | 25.4% | [Conference program](https://media.eventhosts.cc/Conferences/CVPR2026/CVPR_main_conf_2026_15.pdf#page=3), 4,089 accepted out of 16,092 valid submissions. |
 | NeurIPS 2026, Evaluations & Datasets | 25.8% | [Conference fact sheet](https://media.neurips.cc/Conferences/NeurIPS2026/press/NeurIPS2026-Fact_Sheet.pdf#page=2), 970 / 3,757. Applied specifically to HERO; the [lab director's post](https://www.linkedin.com/posts/kok-seng-wong-058217204_neurips2026-federatedlearning-continuallearning-activity-7509046665354588160-rXLw) identifies its track. |
