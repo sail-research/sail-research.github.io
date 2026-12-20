@@ -2,6 +2,8 @@
 import AcademicLayout from '../layouts/AcademicLayout.astro';
 import { allPublications, type Publication } from '../data/publications';
 import { withBase } from '../utils/paths';
+import { newsItems, formatNewsMonthYear } from '../data/news';
+import acceptanceRates from '../data/acceptance-rates.json';
 
 const supabaseUrl = 'https://rxnhlmrvwmepuphpithm.supabase.co';
 const supabasePublishableKey = 'sb_publishable_dW6VM2wj55-8rysyeIRubQ_s--GnMD7';
@@ -16,7 +18,10 @@ const groupByYear = (items: Publication[]) =>
 
 const publicationsByYear = groupByYear(allPublications);
 const firstLink = (links = []) => links.find((item) => item.url.trim().toLowerCase() !== 'coming soon')?.url;
-const authorText = (authors: string[]) => authors.join(', ');
+const highlightedAuthors = {
+  'Learning Subset-Shared Invariances for Domain Generalization with Mixture-of-Experts': ['Dr. Minh-Duong Nguyen'],
+  'PRISM: A Multi-Dimensional Benchmark for Evaluating LLM Peer Reviewers': ['Prof. Wray Buntine', 'Prof. Kok-Seng Wong', 'Prof. Khoa D. Doan', 'Prof. Binh T. Nguyen'],
+};
 const linkLabel = (item: { label: string; url: string }) => {
   const label = item.label.toLowerCase();
   const url = item.url.toLowerCase();
@@ -61,14 +66,19 @@ const venueText = (publication: Publication) => {
       </p>
     </header>
 
-    <section class="academic-section" data-cms-section="publications:list" data-cms-publications data-sail-native="list" data-figures-hidden="true">
+    <section class="academic-section publication-index" data-cms-section="publications:list" data-sail-native="list">
+      <nav class="publication-index-years" aria-label="Filter publications by year" data-year-navigation hidden></nav>
+      <div class="publication-index-results" data-cms-publications data-figures-hidden="false">
       {[...publicationsByYear.entries()].map(([year, items]) => (
-        <div class="academic-year-group">
+        <div class="academic-year-group" data-publication-year={year}>
           <div class="academic-year">{year}</div>
           <ul class="academic-publication-list">
             {items.map((publication) => {
               const link = firstLink(publication.links);
               const figure = publication.figure ? withBase(publication.figure) : undefined;
+              const acceptanceRate = publication.type === 'conference' && publication.status === 'accepted'
+                ? acceptanceRates.find((rate) => rate.venue === publication.venue && rate.year === publication.year && (!('title' in rate) || rate.title === publication.title))
+                : undefined;
               return (
                 <li class:list={{ 'academic-publication-item': true, 'academic-publication-item--no-figure': !figure }}>
                   {figure && (
@@ -82,19 +92,21 @@ const venueText = (publication: Publication) => {
                       </div>
                     )
                   )}
+                  {!figure && <div class="academic-publication-figure publication-placeholder"><img src={withBase('/logo-placeholder.svg')} alt="" loading="lazy" /><strong>Figure coming soon</strong></div>}
                   <div class="academic-publication-details">
+                    <span class="publication-status">{publication.type === 'preprint' || publication.status === 'arxiv' ? 'Preprint' : 'Accepted'}</span>
                     {link ? (
                       <a class="academic-publication-title" href={link} target="_blank" rel="noreferrer">{publication.title}</a>
                     ) : (
                       <span class="academic-publication-title">{publication.title}</span>
                     )}
-                    <span class="academic-authors">{authorText(publication.authors)}</span>
-                    <span class="academic-venue">{venueText(publication)}</span>
+                    <span class="academic-authors">{publication.authors.map((author, index) => <>{index > 0 && ', '}{(highlightedAuthors[publication.title as keyof typeof highlightedAuthors] || []).includes(author) ? <strong>{author}</strong> : author}</>)}</span>
+                    <span class="academic-venue">{venueText(publication)}{acceptanceRate && ` - Acceptance rate: ${acceptanceRate.rate}`}</span>
                     {publication.links && publication.links.length > 0 && (
                       <span class="academic-publication-links">
                         {publication.links.map((item) => item.url.trim().toLowerCase() === 'coming soon'
                           ? <span class="academic-publication-link-placeholder">{item.label}: Coming Soon</span>
-                          : <a href={item.url} target="_blank" rel="noreferrer">{linkLabel(item)}</a>)}
+                          : <a href={item.url} target="_blank" rel="noreferrer">{publication.venue === 'ICLR 2027' && item.label.toLowerCase() === 'arxiv' ? 'arXiv' : linkLabel(item)}</a>)}
                       </span>
                     )}
                   </div>
@@ -104,10 +116,44 @@ const venueText = (publication: Publication) => {
           </ul>
         </div>
       ))}
+      </div>
+    <section class="academic-section digest-news" aria-labelledby="digest-news-title">
+      <h2 class="academic-section-title" id="digest-news-title">Latest News</h2>
+      <ul class="academic-news-list" data-cms-news-list data-news-limit="2">
+        {newsItems.slice(0, 2).map((item) => <li class="academic-news-item"><span class="academic-news-date">{formatNewsMonthYear(item.date)}</span><span class="academic-news-text">{item.link ? <a href={withBase(item.link)}>{item.title}</a> : item.title}<span class="academic-news-label"> - {item.label}</span><br />{item.summary}{item.links && <span class="academic-publication-links">{item.links.map((link) => <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>)}</span>}</span></li>)}
+      </ul>
+    </section>
     </section>
   </main>
-  <script is:inline define:vars={{ supabaseUrl, supabasePublishableKey, baseUrl }}>
+  <script is:inline define:vars={{ supabaseUrl, supabasePublishableKey, baseUrl, acceptanceRates }}>
     window.SAIL_CMS_CONTENT_CONFIG = { supabaseUrl, supabasePublishableKey, baseUrl };
+    window.SAIL_ACCEPTANCE_RATES = acceptanceRates;
   </script>
   <script type="module" src={withBase('/scripts/cms-public-content.js')}></script>
+  <script>import '../scripts/publication-index';</script>
 </AcademicLayout>
+
+<style>
+  .publication-index { display:block; padding-top:22px; margin-top:0; }
+  .publication-index-years { display:flex; align-items:center; flex-wrap:wrap; gap:8px; border-block:1px solid var(--border); padding:18px 0; margin-top:25px; }
+  .publication-index-years::before { content:'Year:'; font-size:13px; font-weight:600; margin-right:4px; }
+  .publication-index-years :global(button) { border:1px solid var(--border); padding:7px 14px; border-radius:20px; background:var(--bg-soft); color:var(--text-soft); font:500 13px var(--sans); text-align:left; cursor:pointer; }
+  .publication-index-years :global(button[aria-pressed="true"]) { color:white; background:var(--accent-dark); border-color:var(--accent-dark); font-weight:700; }
+  .publication-index-years :global(button:focus-visible) { outline:2px solid var(--accent); outline-offset:4px; }
+  .publication-index-results { min-width:0; }
+  .publication-index :global(.academic-year-group) { display:block; margin:0; }
+  .publication-index :global(.academic-year) { margin:20px 0 0; padding:0; font-size:14px; }
+  .publication-index :global(.academic-publication-list) { border:0; padding:0; margin:0; }
+  .publication-index :global(.academic-publication-item) { display:grid; grid-template-columns: minmax(150px, 30%) minmax(0,1fr); gap:22px; padding:20px 0; border-bottom:1px solid var(--border); }
+  .publication-index :global(.academic-publication-figure) { display:grid; aspect-ratio: 2 / 1; min-width:0; }
+  .publication-index :global(.publication-placeholder) { background:#f7f8f8; color:var(--text-soft); align-content:center; gap:8px; text-align:center; padding:20px; }
+  .publication-index :global(.publication-placeholder span) { color:var(--accent-dark); font-size:10px; font-weight:700; letter-spacing:.12em; }
+  .publication-index :global(.publication-placeholder strong) { color:var(--text-soft); font-size:13px; font-weight:500; }
+  .publication-index :global(.academic-publication-figure img) { width:100%; height:100%; object-fit:contain; }
+  .publication-index :global(.publication-placeholder img) { width:82px; height:40px; object-fit:contain; }
+  .publication-index :global(.academic-publication-details) { position:relative; }
+  .publication-index :global(.publication-status) { float:right; margin:0 0 6px 10px; padding:3px 9px; border-radius:20px; background:var(--accent-soft); color:var(--accent-dark); font-size:11px; font-weight:600; }
+  .publication-index :global([hidden]) { display:none !important; }
+  .digest-news .academic-news-list { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  @media(max-width:720px) { .publication-index :global(.academic-publication-item) { grid-template-columns:1fr; gap:14px; } .publication-index :global(.publication-status) { float:none; display:table; margin:0 0 8px; } .digest-news .academic-news-list { grid-template-columns:1fr; } }
+</style>

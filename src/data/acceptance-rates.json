@@ -1,0 +1,14 @@
+[
+  {"venue":"BMVC 2026","year":2026,"track":"Conference","rate":"28%","source":"https://www.bmva.org/bmvc/statistics/"},
+  {"venue":"CVPR 2026","year":2026,"track":"Main conference","rate":"25.4%","source":"https://media.eventhosts.cc/Conferences/CVPR2026/CVPR_main_conf_2026_15.pdf#page=3"},
+  {"venue":"NeurIPS 2026","year":2026,"title":"HERO: A Heterogeneity-Aware Benchmark Library for Federated Continual Learning","track":"Evaluations & Datasets","rate":"25.8%","source":"https://media.neurips.cc/Conferences/NeurIPS2026/press/NeurIPS2026-Fact_Sheet.pdf#page=2"},
+  {"venue":"NeurIPS 2026","year":2026,"title":"Rethinking Molecular Graph Backdoors under Chemistry-Aware Admission","track":"Main conference","rate":"25.7%","source":"https://media.neurips.cc/Conferences/NeurIPS2026/press/NeurIPS2026-Fact_Sheet.pdf#page=2"},
+  {"venue":"ICLR 2025","year":2025,"track":"Conference","rate":"32%","source":"https://media.iclr.cc/Conferences/ICLR2025/ICLR2025_Fact_Sheet.pdf"},
+  {"venue":"ECCV 2024","year":2024,"track":"Main conference","rate":"27.8%","source":"https://eccv.ecva.net/media/eccv-2024/Slides/2822.pdf#page=23"},
+  {"venue":"CVPR 2024","year":2024,"track":"Main conference","rate":"23.6%","source":"https://cvpr.thecvf.com/Conferences/2024/News/Wrap_Release"},
+  {"venue":"Findings of ACL 2024","year":2024,"track":"Findings","rate":"22.1%","source":"https://aclanthology.org/2024.findings-acl.0.pdf#page=9"},
+  {"venue":"The Web Conference 2024","year":2024,"title":"Towards Efficient Communication Federated Recommendation System via Low-rank Training","track":"Research tracks","rate":"20.2%","source":"https://www2024.thewebconf.org/about/newsletters/"},
+  {"venue":"ICLR 2024","year":2024,"track":"Conference","rate":"31%","source":"https://media.iclr.cc/Conferences/ICLR2024/ICLR2024-Fact_Sheet.pdf"},
+  {"venue":"NeurIPS 2023","year":2023,"title":"IBA: Towards Irreversible Backdoor Attacks in Federated Learning","track":"Main conference","rate":"26.1%","source":"https://media.neurips.cc/Conferences/NeurIPS2023/NeurIPS2023-Fact_Sheet.pdf"},
+  {"venue":"ACML 2023","year":2023,"title":"An Empirical Study of Federated Unlearning: Efficiency and Effectiveness","track":"Conference track","rate":"34.2%","source":"https://www.acml-conf.org/home"}
+]

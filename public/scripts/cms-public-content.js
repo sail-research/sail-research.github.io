@@ -36,11 +36,20 @@ if (config) {
   const renderNews = (items) => {
     document.querySelectorAll('[data-cms-news-list]').forEach((root) => {
       const compact = root.closest('[data-layout="compact"]');
-      const content = items.map((item) => {
+      const limit = Number(root.dataset.newsLimit) || items.length;
+      const content = items.slice(0, limit).map((item) => {
       const url = siteUrl(item.link_url);
       const title = url ? `<a href="${escapeHtml(url)}">${escapeHtml(item.title)}</a>` : escapeHtml(item.title);
-      const summary = compact ? '' : `<br />${escapeHtml(item.summary)}`;
-      return `<li class="academic-news-item"><span class="academic-news-date">${escapeHtml(item.month_label)}</span><span class="academic-news-text">${title}<span class="academic-news-label"> - ${escapeHtml(item.label)}</span>${summary}</span></li>`;
+      const newsSummary = item.title === 'HERO benchmark library released on arXiv' && item.summary.startsWith('HERO: A Heterogeneity-Aware Benchmark Library for Federated Continual Learning is now available on arXiv. ')
+        ? item.summary.replace('HERO: A Heterogeneity-Aware Benchmark Library for Federated Continual Learning is now available on arXiv. ', '')
+        : item.summary;
+      const summary = compact ? '' : `<br />${escapeHtml(newsSummary)}`;
+      const newsLinks = item.title === 'PRISM accepted at ICLR 2027'
+        ? [{ label: 'Paper', url: item.link_url }, { label: 'Project', url: 'https://prism-benchmark.github.io/' }]
+        : item.title === 'Learning Subset-Shared Invariances for Domain Generalization with Mixture-of-Experts accepted at ICLR 2027'
+          ? [{ label: 'Paper', url: item.link_url }] : [];
+      const links = newsLinks.length && !compact ? `<span class="academic-publication-links">${newsLinks.map((entry) => { const url = siteUrl(entry.url); return url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.label)}</a>` : ''; }).join('')}</span>` : '';
+      return `<li class="academic-news-item"><span class="academic-news-date">${escapeHtml(item.month_label)}</span><span class="academic-news-text">${title}<span class="academic-news-label"> - ${escapeHtml(item.label)}</span>${summary}${links}</span></li>`;
       }).join('');
       root.innerHTML = content;
     });
@@ -66,6 +75,11 @@ if (config) {
       : `${venue}: ${publication.metric_value}`;
   };
 
+  const highlightedAuthors = {
+  'Learning Subset-Shared Invariances for Domain Generalization with Mixture-of-Experts': ['Dr. Minh-Duong Nguyen'],
+  'PRISM: A Multi-Dimensional Benchmark for Evaluating LLM Peer Reviewers': ['Prof. Wray Buntine', 'Prof. Kok-Seng Wong', 'Prof. Khoa D. Doan', 'Prof. Binh T. Nguyen'],
+};
+
   const publicationMarkup = (items, showFigures) => {
     const byYear = new Map();
     items.forEach((item) => {
@@ -74,27 +88,33 @@ if (config) {
     });
     const content = [...byYear.entries()]
       .sort(([left], [right]) => right - left)
-      .map(([year, group]) => `<div class="academic-year-group"><div class="academic-year">${escapeHtml(year)}</div><ul class="academic-publication-list">${group.map((publication) => {
+      .map(([year, group]) => `<div class="academic-year-group" data-publication-year="${escapeHtml(year)}"><div class="academic-year">${escapeHtml(year)}</div><ul class="academic-publication-list">${group.map((publication) => {
         const link = siteUrl(firstLink(publication.links));
         const figure = siteUrl(publication.figure_url);
         const figureMarkup = showFigures && figure
           ? link
             ? `<a class="academic-publication-figure" href="${escapeHtml(link)}" aria-label="Open ${escapeHtml(publication.title)}" target="_blank" rel="noreferrer"><img src="${escapeHtml(figure)}" alt="Original figure from ${escapeHtml(publication.title)}" loading="lazy" decoding="async" /></a>`
             : `<div class="academic-publication-figure"><img src="${escapeHtml(figure)}" alt="Original figure from ${escapeHtml(publication.title)}" loading="lazy" decoding="async" /></div>`
-          : '';
+          : showFigures ? `<div class="academic-publication-figure publication-placeholder"><img src="${escapeHtml(siteUrl('/logo-placeholder.svg'))}" alt="" loading="lazy" /><strong>Figure coming soon</strong></div>` : '';
         const title = link
           ? `<a class="academic-publication-title" href="${escapeHtml(link)}" target="_blank" rel="noreferrer">${escapeHtml(publication.title)}</a>`
           : `<span class="academic-publication-title">${escapeHtml(publication.title)}</span>`;
         const links = Array.isArray(publication.links) && publication.links.length
           ? `<span class="academic-publication-links">${publication.links.map((item) => {
             const url = siteUrl(item.url);
-            if (url) return `<a href="${escapeHtml(url)}" target="_blank" rel="noreferrer">${escapeHtml(linkLabel(item))}</a>`;
+            if (url) return `<a href="${escapeHtml(url)}" target="_blank" rel="noreferrer">${escapeHtml(publication.venue === 'ICLR 2027' && String(item.label || '').toLowerCase() === 'arxiv' ? 'arXiv' : linkLabel(item))}</a>`;
             return String(item.url || '').trim().toLowerCase() === 'coming soon'
               ? `<span class="academic-publication-link-placeholder">${escapeHtml(item.label || 'Paper Link')}: Coming Soon</span>`
               : '';
           }).join('')}</span>`
           : '';
-        return `<li class="academic-publication-item${showFigures && figure ? '' : ' academic-publication-item--no-figure'}">${figureMarkup}<div class="academic-publication-details">${title}<span class="academic-authors">${escapeHtml((publication.authors || []).join(', '))}</span><span class="academic-venue">${escapeHtml(venueText(publication))}</span>${links}</div></li>`;
+        const authors = (publication.authors || []).map((author) => (highlightedAuthors[publication.title] || []).includes(author) ? `<strong>${escapeHtml(author)}</strong>` : escapeHtml(author)).join(', ');
+        const status = publication.type === 'preprint' || publication.status === 'arxiv' ? 'Preprint' : 'Accepted';
+        const acceptanceRate = publication.type === 'conference' && publication.status === 'accepted'
+          ? (window.SAIL_ACCEPTANCE_RATES || []).find((rate) => rate.venue === publication.venue && rate.year === Number(publication.year) && (!rate.title || rate.title === publication.title))
+          : null;
+        const acceptanceText = acceptanceRate ? ` - Acceptance rate: ${escapeHtml(acceptanceRate.rate)}` : '';
+        return `<li class="academic-publication-item${showFigures && figure ? '' : ' academic-publication-item--no-figure'}">${figureMarkup}<div class="academic-publication-details"><span class="publication-status">${status}</span>${title}<span class="academic-authors">${authors}</span><span class="academic-venue">${escapeHtml(venueText(publication))}${acceptanceText}</span>${links}</div></li>`;
       }).join('')}</ul></div>`)
       .join('');
     return content;
@@ -103,6 +123,7 @@ if (config) {
   const renderPublications = (items) => {
     document.querySelectorAll('[data-cms-publications]').forEach((root) => {
       root.innerHTML = publicationMarkup(items, root.dataset.figuresHidden !== 'true' && root.dataset.layout !== 'text');
+      document.dispatchEvent(new CustomEvent('sail:publications-updated'));
     });
   };
 
