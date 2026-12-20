@@ -2,7 +2,7 @@
 import AcademicLayout from '../layouts/AcademicLayout.astro';
 import { allPublications, type Publication } from '../data/publications';
 import { withBase } from '../utils/paths';
-import { newsItems, formatNewsMonthYear } from '../data/news';
+import { newsItems, formatNewsMonthYear, showNewsLabel } from '../data/news';
 import acceptanceRates from '../data/acceptance-rates.json';
 
 const supabaseUrl = 'https://rxnhlmrvwmepuphpithm.supabase.co';
@@ -120,7 +120,7 @@ const venueText = (publication: Publication) => {
     <section class="academic-section digest-news" aria-labelledby="digest-news-title">
       <h2 class="academic-section-title" id="digest-news-title">Latest News</h2>
       <ul class="academic-news-list" data-cms-news-list data-news-limit="2">
-        {newsItems.slice(0, 2).map((item) => <li class="academic-news-item"><span class="academic-news-date">{formatNewsMonthYear(item.date)}</span><span class="academic-news-text">{item.link ? <a href={withBase(item.link)}>{item.title}</a> : item.title}<span class="academic-news-label"> - {item.label}</span><br />{item.summary}{item.links && <span class="academic-publication-links">{item.links.map((link) => <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>)}</span>}</span></li>)}
+        {newsItems.slice(0, 2).map((item) => <li class="academic-news-item"><span class="academic-news-date">{formatNewsMonthYear(item.date)}</span><span class="academic-news-text">{item.link ? <a href={withBase(item.link)}>{item.title}</a> : item.title}{showNewsLabel(item) && <span class="academic-news-label"> - {item.label}</span>}<br />{item.summary}{item.links && <span class="academic-publication-links">{item.links.map((link) => <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>)}</span>}</span></li>)}
       </ul>
     </section>
     </section>

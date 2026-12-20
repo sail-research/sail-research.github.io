@@ -49,7 +49,9 @@ if (config) {
         : item.title === 'Learning Subset-Shared Invariances for Domain Generalization with Mixture-of-Experts accepted at ICLR 2027'
           ? [{ label: 'Paper', url: item.link_url }] : [];
       const links = newsLinks.length && !compact ? `<span class="academic-publication-links">${newsLinks.map((entry) => { const url = siteUrl(entry.url); return url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.label)}</a>` : ''; }).join('')}</span>` : '';
-      return `<li class="academic-news-item"><span class="academic-news-date">${escapeHtml(item.month_label)}</span><span class="academic-news-text">${title}<span class="academic-news-label"> - ${escapeHtml(item.label)}</span>${summary}${links}</span></li>`;
+      const showLabel = !(item.label === 'Paper accepted' && /\baccepted\b/i.test(item.title) && /\b(?:ICLR|AAAI) 2027\b/i.test(item.title));
+      const label = showLabel ? `<span class="academic-news-label"> - ${escapeHtml(item.label)}</span>` : '';
+      return `<li class="academic-news-item"><span class="academic-news-date">${escapeHtml(item.month_label)}</span><span class="academic-news-text">${title}${label}${summary}${links}</span></li>`;
       }).join('');
       root.innerHTML = content;
     });

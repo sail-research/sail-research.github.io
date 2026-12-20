@@ -13,13 +13,16 @@ export const formatNewsMonthYear = (date: string) => {
   return match ? `${match[1]} ${match[2]}` : date;
 };
 
+export const showNewsLabel = (item: Pick<NewsItem, 'title' | 'label'>) =>
+  !(item.label === 'Paper accepted' && /\baccepted\b/i.test(item.title) && /\b(?:ICLR|AAAI) 2027\b/i.test(item.title));
+
 const rawNewsItems: NewsItem[] = [
   {
     date: 'December 2026',
     sortDate: '2026-12-18',
     label: 'Paper accepted',
     title: 'Learning Subset-Shared Invariances for Domain Generalization with Mixture-of-Experts accepted at ICLR 2027',
-    summary: 'The paper has been accepted to ICLR 2027. It uses specialized experts to learn predictive patterns shared by different subsets of training domains, helping the model generalize to unseen domains without forcing all training domains to share the same representation.',
+    summary: 'Uses specialized experts to learn patterns shared across subsets of training domains, helping models generalize to unseen domains. Acceptance rate: ~24%.',
     link: 'https://arxiv.org/abs/2606.25665',
     links: [{ label: 'Paper', url: 'https://arxiv.org/abs/2606.25665' }],
   },
@@ -28,9 +31,16 @@ const rawNewsItems: NewsItem[] = [
     sortDate: '2026-12-18',
     label: 'Paper accepted',
     title: 'PRISM accepted at ICLR 2027',
-    summary: 'PRISM has been accepted to ICLR 2027. The benchmark evaluates human and LLM peer reviews across four dimensions: depth of analysis, novelty assessment, identification and prioritization of flaws, and constructiveness.',
+    summary: 'Evaluates human and LLM reviews on analytical depth, novelty, flaw identification and prioritization, and constructiveness. Acceptance rate: ~24%.',
     link: 'https://arxiv.org/abs/2605.26730',
     links: [{ label: 'Paper', url: 'https://arxiv.org/abs/2605.26730' }, { label: 'Project', url: 'https://prism-benchmark.github.io/' }],
+  },
+  {
+    date: 'December 2026',
+    sortDate: '2026-12-02',
+    label: 'Paper accepted',
+    title: 'Autoscaler retraining paper accepted at AAAI 2027',
+    summary: 'Uses damping and variance-sized headroom to stabilize autoscaler retraining under retry feedback. Main Technical Track acceptance rate: 13.2%.',
   },
   {
     date: 'October 2026',
