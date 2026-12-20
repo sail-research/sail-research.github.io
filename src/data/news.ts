@@ -22,7 +22,7 @@ const rawNewsItems: NewsItem[] = [
     sortDate: '2026-12-18',
     label: 'Paper accepted',
     title: 'Learning Subset-Shared Invariances for Domain Generalization with Mixture-of-Experts accepted at ICLR 2027',
-    summary: 'Uses specialized experts to learn patterns shared across subsets of training domains, helping models generalize to unseen domains. Acceptance rate: ~24%.',
+    summary: 'Uses specialized experts to learn patterns shared across subsets of training domains, helping models generalize to unseen domains.',
     link: 'https://arxiv.org/abs/2606.25665',
     links: [{ label: 'Paper', url: 'https://arxiv.org/abs/2606.25665' }],
   },
@@ -31,7 +31,7 @@ const rawNewsItems: NewsItem[] = [
     sortDate: '2026-12-18',
     label: 'Paper accepted',
     title: 'PRISM accepted at ICLR 2027',
-    summary: 'Evaluates human and LLM reviews on analytical depth, novelty, flaw identification and prioritization, and constructiveness. Acceptance rate: ~24%.',
+    summary: 'Evaluates human and LLM reviews on analytical depth, novelty, flaw identification and prioritization, and constructiveness.',
     link: 'https://arxiv.org/abs/2605.26730',
     links: [{ label: 'Paper', url: 'https://arxiv.org/abs/2605.26730' }, { label: 'Project', url: 'https://prism-benchmark.github.io/' }],
   },
@@ -40,7 +40,7 @@ const rawNewsItems: NewsItem[] = [
     sortDate: '2026-12-02',
     label: 'Paper accepted',
     title: 'Autoscaler retraining paper accepted at AAAI 2027',
-    summary: 'Uses damping and variance-sized headroom to stabilize autoscaler retraining under retry feedback. Main Technical Track acceptance rate: 13.2%.',
+    summary: 'Uses damping and variance-sized headroom to stabilize autoscaler retraining under retry feedback.',
   },
   {
     date: 'October 2026',
@@ -90,7 +90,7 @@ const rawNewsItems: NewsItem[] = [
     label: 'Paper accepted',
     title: 'MCP accepted at IEEE ICDM 2026',
     summary:
-      'MCP: From Context Compression to Mining for Efficient RAG-based LLM Serving has been accepted at IEEE ICDM 2026, with a research-track acceptance rate of 19.93%. Congratulations to Tuan Nguyen, Qiran Hu, Banruo Liu, Prof. Khoa D. Doan, Prof. Kok-Seng Wong, and Prof. Fan Lai.',
+      'MCP: From Context Compression to Mining for Efficient RAG-based LLM Serving has been accepted at IEEE ICDM 2026. Congratulations to Tuan Nguyen, Qiran Hu, Banruo Liu, Prof. Khoa D. Doan, Prof. Kok-Seng Wong, and Prof. Fan Lai.',
   },
   {
     date: 'August 2026',
@@ -98,7 +98,7 @@ const rawNewsItems: NewsItem[] = [
     label: 'Paper accepted',
     title: 'GARFIELD accepted at BMVC 2026',
     summary:
-      'GARFIELD: Graph-Adaptive SSM for Explainable 3D Multi-Person WiFi Pose Estimation has been accepted at BMVC 2026, with an acceptance rate of 27.9%. Congratulations to Quang-Anh N. D., Pham Minh Duc, and Prof. Kok-Seng Wong.',
+      'GARFIELD: Graph-Adaptive SSM for Explainable 3D Multi-Person WiFi Pose Estimation has been accepted at BMVC 2026. Congratulations to Quang-Anh N. D., Pham Minh Duc, and Prof. Kok-Seng Wong.',
   },
   {
     date: 'July 2026',
