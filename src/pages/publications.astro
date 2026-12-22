@@ -5,6 +5,7 @@ import { withBase } from '../utils/paths';
 import NewsFeed from '../components/NewsFeed.astro';
 import acceptanceRates from '../data/acceptance-rates.json';
 import authorRoles from '../data/publication-author-roles.json';
+import linkCorrections from '../data/publication-link-corrections.json';
 import { displayAuthor, isSailMember, isCorrespondingAuthor } from '../data/publication-author-roles';
 
 const supabaseUrl = 'https://rxnhlmrvwmepuphpithm.supabase.co';
@@ -19,7 +20,14 @@ const groupByYear = (items: Publication[]) =>
   }, new Map<number, Publication[]>());
 
 const publicationsByYear = groupByYear(allPublications.filter((publication) => publication.type !== 'preprint' && publication.status !== 'arxiv'));
-const firstLink = (links = []) => links.find((item) => item.url.trim().toLowerCase() !== 'coming soon')?.url;
+const correctedUrl = (title: string, url: string) => {
+  const correction = (linkCorrections as Record<string, { from: string; to: string }>)[title];
+  return correction && url === correction.from ? correction.to : url;
+};
+const firstLink = (title: string, links = []) => {
+  const first = links.find((item) => item.url.trim().toLowerCase() !== 'coming soon');
+  return first && correctedUrl(title, first.url);
+};
 const linkLabel = (item: { label: string; url: string }) => {
   const label = item.label.toLowerCase();
   const url = item.url.toLowerCase();
@@ -75,7 +83,7 @@ const venueText = (publication: Publication) => {
           <div class="academic-year">{year}</div>
           <ul class="academic-publication-list">
             {items.map((publication) => {
-              const link = firstLink(publication.links);
+              const link = firstLink(publication.title, publication.links);
               const figure = publication.figure ? withBase(publication.figure) : undefined;
               const acceptanceRate = publication.type === 'conference' && publication.status === 'accepted'
                 ? acceptanceRates.find((rate) => rate.venue === publication.venue && rate.year === publication.year && (!('title' in rate) || rate.title === publication.title))
@@ -101,7 +109,7 @@ const venueText = (publication: Publication) => {
                       <span class="academic-publication-links">
                         {publication.links.map((item) => item.url.trim().toLowerCase() === 'coming soon'
                           ? <span class="academic-publication-link-placeholder">{item.label}: Coming Soon</span>
-                          : <a href={item.url} target="_blank" rel="noreferrer">{linkLabel(item)}</a>)}
+                          : <a href={correctedUrl(publication.title, item.url)} target="_blank" rel="noreferrer">{linkLabel(item)}</a>)}
                       </span>
                     )}
                   </div>
@@ -123,12 +131,13 @@ const venueText = (publication: Publication) => {
     <img data-figure-full alt="" />
     <p id="figure-dialog-caption" data-figure-caption></p>
   </dialog>
-  <script is:inline define:vars={{ supabaseUrl, supabasePublishableKey, baseUrl, acceptanceRates, authorRoles }}>
+  <script is:inline define:vars={{ supabaseUrl, supabasePublishableKey, baseUrl, acceptanceRates, authorRoles, linkCorrections }}>
     window.SAIL_CMS_CONTENT_CONFIG = { supabaseUrl, supabasePublishableKey, baseUrl };
     window.SAIL_ACCEPTANCE_RATES = acceptanceRates;
     window.SAIL_PUBLICATION_AUTHOR_ROLES = authorRoles;
+    window.SAIL_PUBLICATION_LINK_CORRECTIONS = linkCorrections;
   </script>
-  <script type="module" src={withBase('/scripts/cms-public-content.js?v=20261222-publications')}></script>
+  <script type="module" src={withBase('/scripts/cms-public-content.js?v=20261222-corresponding')}></script>
   <script>import '../scripts/publication-index';</script>
 </AcademicLayout>
 

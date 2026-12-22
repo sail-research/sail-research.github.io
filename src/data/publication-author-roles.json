@@ -1,10 +1,30 @@
 {
   "sailMembers": [
-    "Kok-Seng Wong", "Pham Viet Hung", "Phan Le Trung", "Tran Quang Thuan", "Tuan Nguyen",
+    "Kok-Seng Wong", "Pham Viet Hung", "Tran Quang Thuan", "Tuan Nguyen",
     "Vu Mai Khanh", "Hoang Thanh An", "Nguyen Tien Hung", "Nguyen Tran Huu Thinh",
     "Tran Nam Nguyet Anh", "Pham Ngoc Tan", "Tran Tien Dat", "Trinh To Thao Nhi",
     "Do Trung Hieu", "Le Ngoc Han", "Nguyen Thanh Thai", "Nguyen Duy Minh", "Tạ Anh Khoa",
     "Truong Minh Phuoc"
   ],
-  "correspondingAuthors": {}
+  "correspondingAuthors": {
+    "Learning Subset-Shared Invariances for Domain Generalization with Mixture-of-Experts": ["Kok-Seng Wong"],
+    "PRISM: A Multi-Dimensional Benchmark for Evaluating LLM Peer Reviewers": ["Khoa D. Doan", "Binh T. Nguyen"],
+    "HERO: A Heterogeneity-Aware Benchmark Library for Federated Continual Learning": ["Dung D. Le", "Kok-Seng Wong"],
+    "Rethinking Molecular Graph Backdoors under Chemistry-Aware Admission": ["Kok-Seng Wong"],
+    "HFedATM: Hierarchical Federated Domain Generalization via Optimal Transport and Regularized Mean Aggregation": ["Kok-Seng Wong"],
+    "Onboarding Without Forgetting: Hypernetwork Personalization with Data-Free Replay for Personalized Federated Learning": ["Kok-Seng Wong"],
+    "An Empirical Study of Federated Learning on IoT-Edge Devices: Resource Allocation and Heterogeneity": ["Kok-Seng Wong"],
+    "SC-GIR: Goal-oriented Semantic Communication via Invariant Representation Learning for Image Transmission": ["Van-Dinh Nguyen"],
+    "Wicked Oddities: Selectively Poisoning for Effective Clean-Label Backdoor Attacks": ["Khoa D. Doan"],
+    "HPE-Li: WiFi-enabled Lightweight Dual Selective Kernel Convolution for Human Pose Estimation": ["Van-Dinh Nguyen"],
+    "FedFSLAR: A Federated Learning Framework for Few-shot Action Recognition": ["Nguyen Anh Tu"],
+    "Benchmarking Federated Few-Shot Learning for Video-Based Action Recognition": ["Nguyen Anh Tu"],
+    "Efficiently Assemble Normalization Layers and Regularization for Federated Domain Generalization": ["Kok-Seng Wong"],
+    "Personalized Privacy-Preserving Framework for Cross-Silo Federated Learning": ["Kok-Seng Wong"],
+    "Backdoor Attacks and Defenses in Federated Learning: Survey, Challenges and Future Research Directions": ["Kok-Seng Wong"],
+    "FedDCT: Federated Learning of Large Convolutional Neural Networks on Resource Constrained Devices using Divide and Co-Training": ["Hieu H. Pham"],
+    "FedGrad: Mitigating Backdoor Attacks in Federated Learning Through Local Ultimate Gradients Inspection": ["Phi Le Nguyen", "Truong Thao Nguyen"],
+    "Toward Efficient Hierarchical Federated Learning Design Over Multi-Hop Wireless Communications Networks": ["Kok-Seng Wong"],
+    "Efficient two-party integer comparison with block vectorization mechanism": ["Kok-Seng Wong"]
+  }
 }

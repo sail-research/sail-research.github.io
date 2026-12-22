@@ -1,0 +1,18 @@
+{
+  "Towards Efficient Communication Federated Recommendation System via Low-rank Training": {
+    "from": "https://arxiv.org/abs/2402.07095",
+    "to": "https://arxiv.org/abs/2401.03748"
+  },
+  "Understanding the Robustness of Randomized Feature Defense Against Query-Based Adversarial Attacks": {
+    "from": "https://arxiv.org/abs/2306.02140",
+    "to": "https://arxiv.org/abs/2310.00567"
+  },
+  "Fooling the Textual Fooler via Randomizing Latent Representations": {
+    "from": "https://arxiv.org/abs/2404.12713",
+    "to": "https://arxiv.org/abs/2310.01452"
+  },
+  "Efficiently Assemble Normalization Layers and Regularization for Federated Domain Generalization": {
+    "from": "https://arxiv.org/abs/2402.18092",
+    "to": "https://arxiv.org/abs/2403.15605"
+  }
+}

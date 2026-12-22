@@ -81,6 +81,10 @@ if (config) {
   const normalizedAuthor = (author) => displayAuthor(author).normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).sort().join(' ');
   const authorRoles = window.SAIL_PUBLICATION_AUTHOR_ROLES || { sailMembers: [], correspondingAuthors: {} };
+  const correctedPublicationUrl = (title, url) => {
+    const correction = (window.SAIL_PUBLICATION_LINK_CORRECTIONS || {})[title];
+    return correction && url === correction.from ? correction.to : url;
+  };
   const authorMarkup = (author, title, members) => {
     const name = normalizedAuthor(author);
     const isMember = name && members.filter((member) => normalizedAuthor(member) === name).length === 1;
@@ -98,7 +102,7 @@ if (config) {
     const content = [...byYear.entries()]
       .sort(([left], [right]) => right - left)
       .map(([year, group]) => `<div class="academic-year-group" data-publication-year="${escapeHtml(year)}"><div class="academic-year">${escapeHtml(year)}</div><ul class="academic-publication-list">${group.map((publication) => {
-        const link = siteUrl(firstLink(publication.links));
+        const link = siteUrl(correctedPublicationUrl(publication.title, firstLink(publication.links)));
         const figure = siteUrl(publication.figure_url);
         const figureMarkup = showFigures && figure
           ? `<button type="button" class="academic-publication-figure" data-figure-zoom aria-label="Enlarge figure from ${escapeHtml(publication.title)}"><img src="${escapeHtml(figure)}" alt="Figure from ${escapeHtml(publication.title)}" loading="lazy" decoding="async" /></button>`
@@ -108,7 +112,7 @@ if (config) {
           : `<span class="academic-publication-title">${escapeHtml(publication.title)}</span>`;
         const links = Array.isArray(publication.links) && publication.links.length
           ? `<span class="academic-publication-links">${publication.links.map((item) => {
-            const url = siteUrl(item.url);
+            const url = siteUrl(correctedPublicationUrl(publication.title, item.url));
             if (url) return `<a href="${escapeHtml(url)}" target="_blank" rel="noreferrer">${escapeHtml(linkLabel(item))}</a>`;
             return String(item.url || '').trim().toLowerCase() === 'coming soon'
               ? `<span class="academic-publication-link-placeholder">${escapeHtml(item.label || 'Paper Link')}: Coming Soon</span>`
