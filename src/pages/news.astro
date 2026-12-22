@@ -1,9 +1,8 @@
 ---
 import AcademicLayout from '../layouts/AcademicLayout.astro';
-import { formatNewsMonthYear, newsItems, showNewsLabel } from '../data/news';
+import NewsFeed from '../components/NewsFeed.astro';
 import { withBase } from '../utils/paths';
 
-const localLink = (href: string) => href.startsWith('/') ? withBase(href) : href;
 const supabaseUrl = 'https://rxnhlmrvwmepuphpithm.supabase.co';
 const supabasePublishableKey = 'sb_publishable_dW6VM2wj55-8rysyeIRubQ_s--GnMD7';
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -20,20 +19,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
     </header>
 
     <section class="academic-section" data-sail-native="feed">
-      <ul class="academic-news-list" data-cms-news-list>
-        {newsItems.map((item) => (
-          <li class="academic-news-item">
-            <span class="academic-news-date">{formatNewsMonthYear(item.date)}</span>
-            <span class="academic-news-text">
-              {item.link ? <a href={localLink(item.link)}>{item.title}</a> : item.title}
-              {showNewsLabel(item) && <span class="academic-news-label"> - {item.label}</span>}
-              <br />
-              {item.summary}
-              {item.links && <span class="academic-publication-links">{item.links.map((link) => <a href={localLink(link.url)} target="_blank" rel="noopener noreferrer">{link.label}</a>)}</span>}
-            </span>
-          </li>
-        ))}
-      </ul>
+      <NewsFeed id="news-archive-list" />
     </section>
   </main>
   <script is:inline define:vars={{ supabaseUrl, supabasePublishableKey, baseUrl }}>

@@ -1,0 +1,26 @@
+---
+import { newsItems } from '../data/news';
+import { presentNews } from '../data/news-presentation';
+import { withBase } from '../utils/paths';
+
+interface Props { id: string; limit?: number; expandable?: boolean; initialCount?: number }
+const { id, limit, expandable = true, initialCount = 5 } = Astro.props;
+const items = (limit ? newsItems.slice(0, limit) : newsItems).map(presentNews);
+const safeLink = (link: string) => {
+  if (link.startsWith('/') && !link.startsWith('//')) return withBase(link);
+  try { return ['http:', 'https:'].includes(new URL(link).protocol) ? link : ''; }
+  catch { return ''; }
+};
+---
+<div class="academic-news-feed" data-news-feed data-news-initial-count={initialCount} data-news-limit={limit}>
+  <ul class="academic-news-list" id={id} data-news-items>
+    {items.map((item) => (
+      <li class="academic-news-item">
+        <span class="academic-news-date">{item.date}</span>
+        <span class="academic-news-text">{item.prefix}{safeLink(item.link) ? <a href={safeLink(item.link)}>{item.title}</a> : item.title}{item.suffix}</span>
+      </li>
+    ))}
+  </ul>
+  {expandable && <button class="academic-news-toggle" type="button" aria-controls={id} aria-expanded="false" data-news-toggle hidden>See more <span aria-hidden="true">↓</span></button>}
+</div>
+<script>import '../scripts/news-feed';</script>
