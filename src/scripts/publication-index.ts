@@ -20,6 +20,22 @@ if (index) {
     nav.hidden = years.length === 0;
   };
   document.addEventListener('sail:publications-updated', update);
+  const dialog = document.querySelector<HTMLDialogElement>('[data-figure-dialog]');
+  const fullImage = dialog?.querySelector<HTMLImageElement>('[data-figure-full]');
+  const caption = dialog?.querySelector<HTMLElement>('[data-figure-caption]');
+  index.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const button = target.closest<HTMLButtonElement>('[data-figure-zoom]');
+    const thumbnail = button?.querySelector<HTMLImageElement>('img');
+    if (!button || !thumbnail || !dialog || !fullImage || !caption) return;
+    fullImage.src = thumbnail.currentSrc || thumbnail.src;
+    fullImage.alt = thumbnail.alt;
+    caption.textContent = thumbnail.alt;
+    dialog.showModal();
+  });
+  dialog?.querySelector('[data-figure-close]')?.addEventListener('click', () => dialog.close());
+  dialog?.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
   index.addEventListener('error', (event) => {
     const image = event.target;
     if (!(image instanceof HTMLImageElement)) return;

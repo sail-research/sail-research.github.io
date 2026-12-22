@@ -61,9 +61,9 @@ if (config) {
   const linkLabel = (item) => {
     const label = String(item.label || '').toLowerCase();
     const url = String(item.url || '').toLowerCase();
+    if (label.includes('arxiv') || url.includes('arxiv.org')) return 'arXiv';
     if (label.includes('code') || url.includes('github.com')) return 'Code';
     if (label.includes('project') || label.includes('homepage')) return 'Project';
-    if (label.includes('arxiv') || url.includes('arxiv.org')) return 'Preprint';
     return 'Paper';
   };
   const venueText = (publication) => {
@@ -77,14 +77,21 @@ if (config) {
       : `${venue}: ${publication.metric_value}`;
   };
 
-  const highlightedAuthors = {
-  'Learning Subset-Shared Invariances for Domain Generalization with Mixture-of-Experts': ['Dr. Minh-Duong Nguyen'],
-  'PRISM: A Multi-Dimensional Benchmark for Evaluating LLM Peer Reviewers': ['Prof. Wray Buntine', 'Prof. Kok-Seng Wong', 'Prof. Khoa D. Doan', 'Prof. Binh T. Nguyen'],
-};
+  const displayAuthor = (author) => String(author).replace(/^(?:(?:prof(?:essor)?|dr)\.?\s+)+/i, '').trim();
+  const normalizedAuthor = (author) => displayAuthor(author).normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).sort().join(' ');
+  const authorRoles = window.SAIL_PUBLICATION_AUTHOR_ROLES || { sailMembers: [], correspondingAuthors: {} };
+  const authorMarkup = (author, title, members) => {
+    const name = normalizedAuthor(author);
+    const isMember = name && members.filter((member) => normalizedAuthor(member) === name).length === 1;
+    const isCorresponding = (authorRoles.correspondingAuthors[title] || []).some((entry) => normalizedAuthor(entry) === name);
+    return `<span${isMember ? ' class="author-sail"' : ''}>${escapeHtml(displayAuthor(author))}</span>${isCorresponding ? '<sup class="author-corresponding-marker" aria-label="corresponding author">*</sup>' : ''}`;
+  };
 
-  const publicationMarkup = (items, showFigures) => {
+  const publicationMarkup = (items, showFigures, members) => {
     const byYear = new Map();
     items.forEach((item) => {
+      if (String(item.type || '').toLowerCase() === 'preprint' || String(item.status || '').toLowerCase() === 'arxiv') return;
       if (!byYear.has(item.year)) byYear.set(item.year, []);
       byYear.get(item.year).push(item);
     });
@@ -94,9 +101,7 @@ if (config) {
         const link = siteUrl(firstLink(publication.links));
         const figure = siteUrl(publication.figure_url);
         const figureMarkup = showFigures && figure
-          ? link
-            ? `<a class="academic-publication-figure" href="${escapeHtml(link)}" aria-label="Open ${escapeHtml(publication.title)}" target="_blank" rel="noreferrer"><img src="${escapeHtml(figure)}" alt="Original figure from ${escapeHtml(publication.title)}" loading="lazy" decoding="async" /></a>`
-            : `<div class="academic-publication-figure"><img src="${escapeHtml(figure)}" alt="Original figure from ${escapeHtml(publication.title)}" loading="lazy" decoding="async" /></div>`
+          ? `<button type="button" class="academic-publication-figure" data-figure-zoom aria-label="Enlarge figure from ${escapeHtml(publication.title)}"><img src="${escapeHtml(figure)}" alt="Figure from ${escapeHtml(publication.title)}" loading="lazy" decoding="async" /></button>`
           : showFigures ? `<div class="academic-publication-figure publication-placeholder"><img src="${escapeHtml(siteUrl('/logo-placeholder.svg'))}" alt="" loading="lazy" /><strong>Figure coming soon</strong></div>` : '';
         const title = link
           ? `<a class="academic-publication-title" href="${escapeHtml(link)}" target="_blank" rel="noreferrer">${escapeHtml(publication.title)}</a>`
@@ -104,14 +109,14 @@ if (config) {
         const links = Array.isArray(publication.links) && publication.links.length
           ? `<span class="academic-publication-links">${publication.links.map((item) => {
             const url = siteUrl(item.url);
-            if (url) return `<a href="${escapeHtml(url)}" target="_blank" rel="noreferrer">${escapeHtml(publication.venue === 'ICLR 2027' && String(item.label || '').toLowerCase() === 'arxiv' ? 'arXiv' : linkLabel(item))}</a>`;
+            if (url) return `<a href="${escapeHtml(url)}" target="_blank" rel="noreferrer">${escapeHtml(linkLabel(item))}</a>`;
             return String(item.url || '').trim().toLowerCase() === 'coming soon'
               ? `<span class="academic-publication-link-placeholder">${escapeHtml(item.label || 'Paper Link')}: Coming Soon</span>`
               : '';
           }).join('')}</span>`
           : '';
-        const authors = (publication.authors || []).map((author) => (highlightedAuthors[publication.title] || []).includes(author) ? `<strong>${escapeHtml(author)}</strong>` : escapeHtml(author)).join(', ');
-        const status = publication.type === 'preprint' || publication.status === 'arxiv' ? 'Preprint' : 'Accepted';
+        const authors = (publication.authors || []).map((author) => authorMarkup(author, publication.title, members)).join(', ');
+        const status = 'Accepted';
         const acceptanceRate = publication.type === 'conference' && publication.status === 'accepted'
           ? (window.SAIL_ACCEPTANCE_RATES || []).find((rate) => rate.venue === publication.venue && rate.year === Number(publication.year) && (!rate.title || rate.title === publication.title))
           : null;
@@ -122,9 +127,9 @@ if (config) {
     return content;
   };
 
-  const renderPublications = (items) => {
+  const renderPublications = (items, members) => {
     document.querySelectorAll('[data-cms-publications]').forEach((root) => {
-      root.innerHTML = publicationMarkup(items, root.dataset.figuresHidden !== 'true' && root.dataset.layout !== 'text');
+      root.innerHTML = publicationMarkup(items, root.dataset.figuresHidden !== 'true' && root.dataset.layout !== 'text', members);
       document.dispatchEvent(new CustomEvent('sail:publications-updated'));
     });
   };
@@ -150,7 +155,15 @@ if (config) {
     tasks.push(fetchRows('cms_news', 'select=month_label,sort_date,label,title,summary,link_url&is_published=eq.true&order=sort_date.desc,sort_order.desc').then((items) => { if (items.length) renderNews(items); }));
   }
   if (document.querySelector('[data-cms-publications]')) {
-    tasks.push(fetchRows('cms_publications', 'select=title,authors,venue,year,status,type,tags,sort_date,metric_label,metric_source_year,metric_value,links,figure_url&is_published=eq.true&order=year.desc,sort_date.desc,sort_order.desc').then((items) => { if (items.length) renderPublications(items); }));
+    tasks.push(Promise.all([
+      fetchRows('cms_publications', 'select=title,authors,venue,year,status,type,tags,sort_date,metric_label,metric_source_year,metric_value,links,figure_url&is_published=eq.true&order=year.desc,sort_date.desc,sort_order.desc'),
+      fetchRows('lab_members', 'select=name,group_key,status&status=eq.active').catch(() => null),
+    ]).then(([items, members]) => {
+      const sailMembers = Array.isArray(members)
+        ? members.filter((member) => member.group_key !== 'collaborators' && member.group_key !== 'alumni').map((member) => member.name)
+        : authorRoles.sailMembers;
+      if (items.length) renderPublications(items, sailMembers);
+    }));
   }
   if (document.querySelector('[data-cms-teaching-overview]')) {
     tasks.push(Promise.all([
