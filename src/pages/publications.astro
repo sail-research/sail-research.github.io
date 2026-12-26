@@ -6,6 +6,7 @@ import NewsFeed from '../components/NewsFeed.astro';
 import acceptanceRates from '../data/acceptance-rates.json';
 import authorRoles from '../data/publication-author-roles.json';
 import linkCorrections from '../data/publication-link-corrections.json';
+import figureOverrides from '../data/publication-figure-overrides.json';
 import { displayAuthor, isSailMember, isCorrespondingAuthor } from '../data/publication-author-roles';
 
 const supabaseUrl = 'https://rxnhlmrvwmepuphpithm.supabase.co';
@@ -84,18 +85,19 @@ const venueText = (publication: Publication) => {
           <ul class="academic-publication-list">
             {items.map((publication) => {
               const link = firstLink(publication.title, publication.links);
-              const figure = publication.figure ? withBase(publication.figure) : undefined;
+              const figurePath = (figureOverrides as Record<string, string>)[publication.title] || publication.figure;
+              const figure = figurePath ? withBase(figurePath) : undefined;
               const acceptanceRate = publication.type === 'conference' && publication.status === 'accepted'
                 ? acceptanceRates.find((rate) => rate.venue === publication.venue && rate.year === publication.year && (!('title' in rate) || rate.title === publication.title))
                 : undefined;
               return (
                 <li class:list={{ 'academic-publication-item': true, 'academic-publication-item--no-figure': !figure }}>
-                  {figure && (
+                  {figure && figurePath !== '/logo-placeholder.svg' && (
                     <button type="button" class="academic-publication-figure" data-figure-zoom aria-label={`Enlarge figure from ${publication.title}`}>
                       <img src={figure} alt={`Figure from ${publication.title}`} loading="lazy" decoding="async" />
                     </button>
                   )}
-                  {!figure && <div class="academic-publication-figure publication-placeholder"><img src={withBase('/logo-placeholder.svg')} alt="" loading="lazy" /><strong>Figure coming soon</strong></div>}
+                  {(!figure || figurePath === '/logo-placeholder.svg') && <div class="academic-publication-figure publication-placeholder"><img src={withBase('/logo-placeholder.svg')} alt="" loading="lazy" /><strong>Figure coming soon</strong></div>}
                   <div class="academic-publication-details">
                     <span class="publication-status">Accepted</span>
                     {link ? (
@@ -131,13 +133,14 @@ const venueText = (publication: Publication) => {
     <img data-figure-full alt="" />
     <p id="figure-dialog-caption" data-figure-caption></p>
   </dialog>
-  <script is:inline define:vars={{ supabaseUrl, supabasePublishableKey, baseUrl, acceptanceRates, authorRoles, linkCorrections }}>
+  <script is:inline define:vars={{ supabaseUrl, supabasePublishableKey, baseUrl, acceptanceRates, authorRoles, linkCorrections, figureOverrides }}>
     window.SAIL_CMS_CONTENT_CONFIG = { supabaseUrl, supabasePublishableKey, baseUrl };
     window.SAIL_ACCEPTANCE_RATES = acceptanceRates;
     window.SAIL_PUBLICATION_AUTHOR_ROLES = authorRoles;
     window.SAIL_PUBLICATION_LINK_CORRECTIONS = linkCorrections;
+    window.SAIL_PUBLICATION_FIGURES = figureOverrides;
   </script>
-  <script type="module" src={withBase('/scripts/cms-public-content.js?v=20261222-corresponding')}></script>
+  <script type="module" src={withBase('/scripts/cms-public-content.js?v=20261226-figures')}></script>
   <script>import '../scripts/publication-index';</script>
 </AcademicLayout>
 

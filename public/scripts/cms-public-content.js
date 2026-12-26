@@ -103,8 +103,8 @@ if (config) {
       .sort(([left], [right]) => right - left)
       .map(([year, group]) => `<div class="academic-year-group" data-publication-year="${escapeHtml(year)}"><div class="academic-year">${escapeHtml(year)}</div><ul class="academic-publication-list">${group.map((publication) => {
         const link = siteUrl(correctedPublicationUrl(publication.title, firstLink(publication.links)));
-        const figure = siteUrl(publication.figure_url);
-        const figureMarkup = showFigures && figure
+        const figure = siteUrl((window.SAIL_PUBLICATION_FIGURES || {})[publication.title] || publication.figure_url);
+        const figureMarkup = showFigures && figure && figure !== siteUrl('/logo-placeholder.svg')
           ? `<button type="button" class="academic-publication-figure" data-figure-zoom aria-label="Enlarge figure from ${escapeHtml(publication.title)}"><img src="${escapeHtml(figure)}" alt="Figure from ${escapeHtml(publication.title)}" loading="lazy" decoding="async" /></button>`
           : showFigures ? `<div class="academic-publication-figure publication-placeholder"><img src="${escapeHtml(siteUrl('/logo-placeholder.svg'))}" alt="" loading="lazy" /><strong>Figure coming soon</strong></div>` : '';
         const title = link

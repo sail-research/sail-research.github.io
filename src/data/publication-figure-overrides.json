@@ -1,0 +1,13 @@
+{
+  "Interleaved Selective State Space Models for Efficient WiFi-Based 3D Multi-Person Pose Estimation": "/publications/figures/wifi-mamba-icml2026.jpg",
+  "GARFIELD: Graph-Adaptive SSM for Explainable 3D Multi-Person WiFi Pose Estimation": "/publications/figures/garfield-bmvc2026.jpg",
+  "H-SFP: Hierarchical Federated Learning with Decoupled Split-Model Prototyping": "/publications/figures/h-sfp-eccv2026.jpg",
+  "BackFed: A Standardized and Efficient Benchmark Framework for Evaluating Backdoor Attacks in Federated Learning": "/publications/figures/backfed-2026.jpg",
+  "FedDDF: Dynamic Dataset Filtering in Federated Large Language Model Training": "/publications/figures/fedddf-2025.jpg",
+  "FedKoE: Enhancing Federated Multimodal Learning through Knowledge of Experts": "/publications/figures/fedkoe-2025.jpg",
+  "REVA: Reusable Evidence View Aggregation for Context-Efficient RAG Serving": "/publications/figures/reva-icdm2026.jpg",
+  "Stabilizing Autoscaler Retraining under Retry Feedback with Damping and Variance-Sized Headroom": "/publications/figures/autoscaler-aaai2027.jpg",
+  "Privacy-Preserving Spatial Scan Alert-Window Release for Prospective Infectious Disease Surveillance": "/publications/figures/spatial-scan-rivf2026.jpg",
+  "Benchmarking Federated Few-Shot Learning for Video-Based Action Recognition": "/publications/figures/federated-few-shot-action-recognition.jpg",
+  "HERO: A Heterogeneity-Aware Benchmark Library for Federated Continual Learning": "/logo-placeholder.svg"
+}
