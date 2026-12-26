@@ -59,6 +59,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
       <nav class="cms-tabs" aria-label="Content areas">
         <button class="cms-tab" type="button" data-cms-tab="news" aria-selected="true">News</button>
         <button class="cms-tab" type="button" data-cms-tab="publications">Publications</button>
+        <button class="cms-tab" type="button" data-cms-tab="sail-authors">SAIL authors</button>
         <button class="cms-tab" type="button" data-cms-tab="people">People</button>
         <button class="cms-tab" type="button" data-cms-tab="teaching">Teaching</button>
         <a class="cms-tab" href={withBase('/admin/visual/')}>Visual editor</a>
@@ -132,6 +133,21 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
           </form>
           <div class="cms-record-list" data-cms-list="publications"></div>
         </div>
+      </section>
+
+      <section class="cms-view" data-cms-view="sail-authors" hidden>
+        <div class="cms-section-heading">
+          <div>
+            <h2>SAIL members in papers</h2>
+            <p>Find a paper, select its SAIL members, then save. The author colours on Publications update immediately.</p>
+            <p>Until you save a paper, its selections follow the current People list automatically.</p>
+          </div>
+          <a class="cms-button" href={withBase('/publications/')} target="_blank" rel="noreferrer">View Publications</a>
+        </div>
+        <label class="cms-author-search"><span>Search by paper, author, venue or year</span><input type="search" data-sail-authors-search placeholder="Search papers or authors..." /></label>
+        <p class="cms-form-note" data-sail-authors-count aria-live="polite"></p>
+        <div class="cms-sail-author-list" data-sail-authors-list></div>
+        <p class="cms-empty" data-sail-authors-empty hidden>No matching papers.</p>
       </section>
 
       <section class="cms-view" data-cms-view="people" hidden>
@@ -238,5 +254,24 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
       adminAuthEmail: 'sailresearch@admin.sail-research.com',
     };
   </script>
-  <script type="module" src={withBase('/scripts/admin-cms.js')}></script>
+  <script type="module" src={withBase('/scripts/admin-cms.js?v=20261226-sail-authors')}></script>
 </AcademicLayout>
+
+<style>
+  .cms-author-search { display:grid; gap:8px; max-width:620px; margin:20px 0 8px; font-size:14px; font-weight:600; }
+  .cms-author-search input { width:100%; padding:11px 13px; border:1px solid var(--border); border-radius:6px; background:var(--bg); color:var(--text); font:inherit; }
+  .cms-sail-author-list { display:grid; gap:16px; }
+  .cms-sail-author-card { padding:20px; border:1px solid var(--border); border-radius:8px; background:var(--bg); }
+  .cms-sail-author-card h3 { margin:5px 0 14px; font-size:17px; line-height:1.4; }
+  .cms-sail-author-card fieldset { border:0; margin:0; padding:0; }
+  .cms-sail-author-card legend { margin-bottom:9px; color:var(--text-soft); font-size:13px; }
+  .cms-sail-author-options { display:flex; flex-wrap:wrap; gap:8px; }
+  .cms-sail-author-option { display:inline-flex; align-items:center; gap:8px; padding:8px 11px; border:1px solid var(--border); border-radius:6px; cursor:pointer; }
+  .cms-sail-author-option:has(input:checked) { border-color:#8c71c8; background:#ede8ff; color:#56349d; }
+  .cms-sail-author-option input { accent-color:#56349d; }
+  .cms-sail-author-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:15px; }
+  .cms-sail-author-status { color:var(--text-soft); font-size:13px; }
+  .cms-sail-author-status[data-tone="error"] { color:#a52a2a; }
+  .cms-sail-author-status[data-tone="success"] { color:#246b46; }
+  .cms-sail-author-card[hidden], [data-sail-authors-empty][hidden] { display:none; }
+</style>

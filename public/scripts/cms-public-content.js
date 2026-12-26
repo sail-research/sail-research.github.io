@@ -28,7 +28,7 @@ if (config) {
   };
 
   const fetchRows = async (table, query) => {
-    const response = await fetch(`${config.supabaseUrl}/rest/v1/${table}?${query}`, { headers });
+    const response = await fetch(`${config.supabaseUrl}/rest/v1/${table}?${query}`, { headers, cache: 'no-store' });
     if (!response.ok) throw new Error(`Unable to load ${table}`);
     return response.json();
   };
@@ -85,9 +85,11 @@ if (config) {
     const correction = (window.SAIL_PUBLICATION_LINK_CORRECTIONS || {})[title];
     return correction && url === correction.from ? correction.to : url;
   };
-  const authorMarkup = (author, title, members) => {
+  const authorMarkup = (author, title, members, selectedAuthors) => {
     const name = normalizedAuthor(author);
-    const isMember = name && members.filter((member) => normalizedAuthor(member) === name).length === 1;
+    const isMember = Array.isArray(selectedAuthors)
+      ? selectedAuthors.includes(author)
+      : name && members.filter((member) => normalizedAuthor(member) === name).length === 1;
     const isCorresponding = (authorRoles.correspondingAuthors[title] || []).some((entry) => normalizedAuthor(entry) === name);
     return `<span${isMember ? ' class="author-sail"' : ''}>${escapeHtml(displayAuthor(author))}</span>${isCorresponding ? '<sup class="author-corresponding-marker" aria-label="corresponding author">*</sup>' : ''}`;
   };
@@ -119,7 +121,7 @@ if (config) {
               : '';
           }).join('')}</span>`
           : '';
-        const authors = (publication.authors || []).map((author) => authorMarkup(author, publication.title, members)).join(', ');
+        const authors = (publication.authors || []).map((author) => authorMarkup(author, publication.title, members, publication.sail_authors)).join(', ');
         const status = 'Accepted';
         const acceptanceRate = publication.type === 'conference' && publication.status === 'accepted'
           ? (window.SAIL_ACCEPTANCE_RATES || []).find((rate) => rate.venue === publication.venue && rate.year === Number(publication.year) && (!rate.title || rate.title === publication.title))
@@ -160,7 +162,7 @@ if (config) {
   }
   if (document.querySelector('[data-cms-publications]')) {
     tasks.push(Promise.all([
-      fetchRows('cms_publications', 'select=title,authors,venue,year,status,type,tags,sort_date,metric_label,metric_source_year,metric_value,links,figure_url&is_published=eq.true&order=year.desc,sort_date.desc,sort_order.desc'),
+      fetchRows('cms_publications', 'select=title,authors,sail_authors,venue,year,status,type,tags,sort_date,metric_label,metric_source_year,metric_value,links,figure_url&is_published=eq.true&order=year.desc,sort_date.desc,sort_order.desc'),
       fetchRows('lab_members', 'select=name,group_key,status&status=eq.active').catch(() => null),
     ]).then(([items, members]) => {
       const sailMembers = Array.isArray(members)
