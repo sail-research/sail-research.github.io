@@ -117,6 +117,19 @@ const publicationFigures: Record<string, string> = {
 
 export const publications: Publication[] = [
   {
+    title: 'FedSHGM: Federated Sharpness-Aware Hierarchical Gradient Matching',
+    authors: ['Thu Lan Le', 'Khai Duc Dang', 'Minh-Duong Nguyen', 'Kok-Seng Wong'],
+    venue: 'AAMAS 2027',
+    year: 2027,
+    status: 'accepted',
+    type: 'conference',
+    tags: ['Federated learning', 'Domain generalization'],
+    sortDate: '2026-12-26',
+    venueMetric: { label: 'Ranking', sourceYear: 'ICORE2026', value: 'A' },
+    links: [{ label: 'Paper Link', url: 'Coming Soon' }],
+    figure: '/publications/figures/fedshgm-aamas2027.png',
+  },
+  {
     title: 'Learning Subset-Shared Invariances for Domain Generalization with Mixture-of-Experts',
     authors: ['Tien-Hung Nguyen','Tien-Dat Tran','Dr. Minh-Duong Nguyen','Kok-Seng Wong'],
     year: 2027,

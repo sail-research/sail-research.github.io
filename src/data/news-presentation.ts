@@ -5,6 +5,7 @@ type PaperDetails = { title: string; venue: string; rate?: boolean; provisional?
 
 // These entries identify the exact paper and track for the rates already curated for Publications.
 const papers: Record<string, PaperDetails> = {
+  'FedSHGM: Federated Sharpness-Aware Hierarchical Gradient Matching accepted at AAMAS 2027': { title: 'FedSHGM: Federated Sharpness-Aware Hierarchical Gradient Matching', venue: 'AAMAS 2027', rate: true },
   'Learning Subset-Shared Invariances for Domain Generalization with Mixture-of-Experts accepted at ICLR 2027': { title: 'Learning Subset-Shared Invariances for Domain Generalization with Mixture-of-Experts', venue: 'ICLR 2027', rate: true },
   'PRISM accepted at ICLR 2027': { title: 'PRISM: A Multi-Dimensional Benchmark for Evaluating LLM Peer Reviewers', venue: 'ICLR 2027', rate: true },
   'Autoscaler retraining paper accepted at AAAI 2027': { title: 'Stabilizing Autoscaler Retraining under Retry Feedback with Damping and Variance-Sized Headroom', venue: 'AAAI 2027', rate: true },

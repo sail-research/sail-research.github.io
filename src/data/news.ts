@@ -19,6 +19,13 @@ export const showNewsLabel = (item: Pick<NewsItem, 'title' | 'label'>) =>
 const rawNewsItems: NewsItem[] = [
   {
     date: 'December 2026',
+    sortDate: '2026-12-26',
+    label: 'Paper accepted',
+    title: 'FedSHGM: Federated Sharpness-Aware Hierarchical Gradient Matching accepted at AAMAS 2027',
+    summary: 'Combines sharpness-aware client updates and hierarchical gradient matching for federated domain generalization.',
+  },
+  {
+    date: 'December 2026',
     sortDate: '2026-12-18',
     label: 'Paper accepted',
     title: 'Learning Subset-Shared Invariances for Domain Generalization with Mixture-of-Experts accepted at ICLR 2027',
