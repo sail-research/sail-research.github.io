@@ -1,6 +1,7 @@
 ---
 import AcademicLayout from '../../layouts/AcademicLayout.astro';
 import { withBase } from '../../utils/paths';
+import authorRoles from '../../data/publication-author-roles.json';
 
 const supabaseUrl = 'https://rxnhlmrvwmepuphpithm.supabase.co';
 const supabasePublishableKey = 'sb_publishable_dW6VM2wj55-8rysyeIRubQ_s--GnMD7';
@@ -138,9 +139,9 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
       <section class="cms-view" data-cms-view="sail-authors" hidden>
         <div class="cms-section-heading">
           <div>
-            <h2>SAIL members in papers</h2>
-            <p>Find a paper, select its SAIL members, then save. The author colours on Publications update immediately.</p>
-            <p>Until you save a paper, its selections follow the current People list automatically.</p>
+            <h2>Author roles in papers</h2>
+            <p>Find a paper, then select and save its SAIL members and corresponding authors separately.</p>
+            <p>Changes appear on Publications when the page is reloaded. The original selections remain until you edit them.</p>
           </div>
           <a class="cms-button" href={withBase('/publications/')} target="_blank" rel="noreferrer">View Publications</a>
         </div>
@@ -245,7 +246,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
     </section>
   </main>
 
-  <script is:inline define:vars={{ supabaseUrl, supabasePublishableKey, baseUrl }}>
+  <script is:inline define:vars={{ supabaseUrl, supabasePublishableKey, baseUrl, authorRoles }}>
     window.SAIL_CMS_CONFIG = {
       supabaseUrl,
       supabasePublishableKey,
@@ -253,25 +254,27 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
       adminUsername: 'sailresearch',
       adminAuthEmail: 'sailresearch@admin.sail-research.com',
     };
+    window.SAIL_CMS_AUTHOR_ROLES = authorRoles;
   </script>
-  <script type="module" src={withBase('/scripts/admin-cms.js?v=20261226-sail-authors')}></script>
+  <script type="module" src={withBase('/scripts/admin-cms.js?v=20261226-author-roles')}></script>
 </AcademicLayout>
 
 <style>
   .cms-author-search { display:grid; gap:8px; max-width:620px; margin:20px 0 8px; font-size:14px; font-weight:600; }
   .cms-author-search input { width:100%; padding:11px 13px; border:1px solid var(--border); border-radius:6px; background:var(--bg); color:var(--text); font:inherit; }
   .cms-sail-author-list { display:grid; gap:16px; }
-  .cms-sail-author-card { padding:20px; border:1px solid var(--border); border-radius:8px; background:var(--bg); }
-  .cms-sail-author-card h3 { margin:5px 0 14px; font-size:17px; line-height:1.4; }
-  .cms-sail-author-card fieldset { border:0; margin:0; padding:0; }
-  .cms-sail-author-card legend { margin-bottom:9px; color:var(--text-soft); font-size:13px; }
-  .cms-sail-author-options { display:flex; flex-wrap:wrap; gap:8px; }
-  .cms-sail-author-option { display:inline-flex; align-items:center; gap:8px; padding:8px 11px; border:1px solid var(--border); border-radius:6px; cursor:pointer; }
-  .cms-sail-author-option:has(input:checked) { border-color:#8c71c8; background:#ede8ff; color:#56349d; }
-  .cms-sail-author-option input { accent-color:#56349d; }
-  .cms-sail-author-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:15px; }
-  .cms-sail-author-status { color:var(--text-soft); font-size:13px; }
-  .cms-sail-author-status[data-tone="error"] { color:#a52a2a; }
-  .cms-sail-author-status[data-tone="success"] { color:#246b46; }
-  .cms-sail-author-card[hidden], [data-sail-authors-empty][hidden] { display:none; }
+  .cms-sail-author-list :global(.cms-sail-author-card) { padding:20px; border:1px solid var(--border); border-radius:8px; background:var(--bg); }
+  .cms-sail-author-list :global(.cms-sail-author-card h3) { margin:5px 0 14px; font-size:17px; line-height:1.4; }
+  .cms-sail-author-list :global(.cms-sail-author-card fieldset) { border:0; margin:0; padding:0; }
+  .cms-sail-author-list :global(.cms-sail-author-card fieldset + fieldset) { border-top:1px solid var(--border); margin-top:18px; padding-top:18px; }
+  .cms-sail-author-list :global(.cms-sail-author-card legend) { padding:0; margin-bottom:9px; color:var(--text); font-size:14px; font-weight:700; }
+  .cms-sail-author-list :global(.cms-sail-author-options) { display:flex; flex-wrap:wrap; gap:8px; }
+  .cms-sail-author-list :global(.cms-sail-author-option) { display:inline-flex; align-items:center; gap:8px; padding:8px 11px; border:1px solid var(--border); border-radius:6px; font-size:14px; line-height:1.4; cursor:pointer; }
+  .cms-sail-author-list :global(.cms-sail-author-option:has(input:checked)) { border-color:#8c71c8; background:#ede8ff; color:#56349d; }
+  .cms-sail-author-list :global(.cms-sail-author-option input) { width:16px; height:16px; margin:0; accent-color:#56349d; }
+  .cms-sail-author-list :global(.cms-sail-author-actions) { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .cms-sail-author-list :global(.cms-sail-author-status) { color:var(--text-soft); font-size:13px; }
+  .cms-sail-author-list :global(.cms-sail-author-status[data-tone="error"]) { color:#a52a2a; }
+  .cms-sail-author-list :global(.cms-sail-author-status[data-tone="success"]) { color:#246b46; }
+  .cms-sail-author-list :global(.cms-sail-author-card[hidden]), [data-sail-authors-empty][hidden] { display:none; }
 </style>

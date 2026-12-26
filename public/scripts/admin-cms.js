@@ -192,7 +192,8 @@ function renderPublications() {
     </article>`).join('') || '<p class="cms-empty">No publications yet.</p>';
 }
 
-const normalizeAuthor = (author) => String(author || '').replace(/^(?:(?:prof(?:essor)?|dr)\.?\s+)+/i, '').trim()
+const displayAuthor = (author) => String(author || '').replace(/^(?:(?:prof(?:essor)?|dr)\.?\s+)+/i, '').trim();
+const normalizeAuthor = (author) => displayAuthor(author)
   .normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).sort().join(' ');
 const normalizeSearch = (value) => String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
@@ -202,6 +203,11 @@ function suggestedSailAuthors(publication) {
     const name = normalizeAuthor(author);
     return Boolean(name) && members.filter((person) => normalizeAuthor(person.name) === name).length === 1;
   });
+}
+
+function defaultCorrespondingAuthors(publication) {
+  const defaults = (window.SAIL_CMS_AUTHOR_ROLES?.correspondingAuthors || {})[publication.title] || [];
+  return (publication.authors || []).filter((author) => defaults.some((item) => normalizeAuthor(item) === normalizeAuthor(author)));
 }
 
 function filterSailAuthors() {
@@ -220,27 +226,33 @@ function renderSailAuthors() {
   const root = document.querySelector('[data-sail-authors-list]');
   const papers = state.publications.filter((item) => item.type !== 'preprint' && item.status !== 'arxiv');
   root.innerHTML = papers.map((paper) => {
-    const chosen = Array.isArray(paper.sail_authors) ? paper.sail_authors : suggestedSailAuthors(paper);
     const search = normalizeSearch([paper.title, paper.venue, paper.year, ...(paper.authors || [])].join(' '));
-    const authors = (paper.authors || []).map((author) => `<label class="cms-sail-author-option"><input type="checkbox" name="sail_author" value="${escapeHtml(author)}"${chosen.includes(author) ? ' checked' : ''} /><span>${escapeHtml(author)}</span></label>`).join('');
+    const roleGroup = (role, selected, legend, saveLabel, defaultLabel, statusText) => {
+      const authors = (paper.authors || []).map((author) => `<label class="cms-sail-author-option"><input type="checkbox" name="${role}_author" value="${escapeHtml(author)}"${selected.includes(author) ? ' checked' : ''} /><span>${escapeHtml(displayAuthor(author))}</span></label>`).join('');
+      return `<fieldset data-author-role-group="${role}"><legend>${legend}</legend><div class="cms-sail-author-options">${authors || '<span>No authors listed.</span>'}</div>
+        <div class="cms-sail-author-actions"><button class="cms-button primary" type="submit" data-author-role="${role}" data-author-action="save">${saveLabel}</button><button class="cms-button" type="submit" data-author-role="${role}" data-author-action="default">${defaultLabel}</button><span class="cms-sail-author-status" role="status">${statusText}</span></div></fieldset>`;
+    };
+    const sail = Array.isArray(paper.sail_authors) ? paper.sail_authors : suggestedSailAuthors(paper);
+    const corresponding = Array.isArray(paper.corresponding_authors) ? paper.corresponding_authors : defaultCorrespondingAuthors(paper);
     return `<form class="cms-sail-author-card" data-sail-author-card data-sail-authors-form data-key="${escapeHtml(paper.id)}" data-search="${escapeHtml(search)}">
       <span class="cms-record-meta">${escapeHtml(paper.venue)} · ${escapeHtml(paper.year)} · ${isPublished(paper) ? 'Published' : 'Draft'}</span>
       <h3>${escapeHtml(paper.title)}</h3>
-      <fieldset><legend>Select the SAIL members for this paper</legend><div class="cms-sail-author-options">${authors || '<span>No authors listed.</span>'}</div></fieldset>
-      <div class="cms-sail-author-actions"><button class="cms-button primary" type="submit">Save selection</button><button class="cms-button" type="submit" value="auto">Use People list</button><span class="cms-sail-author-status" role="status">${Array.isArray(paper.sail_authors) ? 'Manual selection saved' : 'Suggested from People'}</span></div>
+      ${roleGroup('sail', sail, 'SAIL members', 'Save SAIL members', 'Use People list', Array.isArray(paper.sail_authors) ? 'Manual selection saved' : 'Suggested from People')}
+      ${roleGroup('corresponding', corresponding, 'Corresponding authors', 'Save corresponding authors', 'Use original', Array.isArray(paper.corresponding_authors) ? 'Manual selection saved' : 'Original selection')}
     </form>`;
   }).join('');
   filterSailAuthors();
 }
 
-async function saveSailAuthors(form, selected) {
+async function saveAuthorRole(form, role, selected) {
   const paper = state.publications.find((item) => String(item.id) === form.dataset.key);
   if (!paper) throw new Error('Paper not found. Reload the page and try again.');
-  const { data, error } = await supabase.from('cms_publications').update({ sail_authors: selected })
-    .eq('id', paper.id).eq('updated_at', paper.updated_at).select('sail_authors,updated_at').maybeSingle();
+  const column = role === 'corresponding' ? 'corresponding_authors' : 'sail_authors';
+  const { data, error } = await supabase.from('cms_publications').update({ [column]: selected })
+    .eq('id', paper.id).eq('updated_at', paper.updated_at).select(`${column},updated_at`).maybeSingle();
   if (error) throw error;
   if (!data) throw new Error('This paper changed elsewhere. Reload the page before saving again.');
-  paper.sail_authors = data.sail_authors;
+  paper[column] = data[column];
   paper.updated_at = data.updated_at;
 }
 
@@ -533,21 +545,23 @@ document.addEventListener('submit', async (event) => {
   const authorsForm = event.target.closest('[data-sail-authors-form]');
   if (authorsForm) {
     event.preventDefault();
-    const status = authorsForm.querySelector('.cms-sail-author-status');
+    const role = event.submitter?.dataset.authorRole === 'corresponding' ? 'corresponding' : 'sail';
+    const group = authorsForm.querySelector(`[data-author-role-group="${role}"]`);
+    const status = group.querySelector('.cms-sail-author-status');
     const controls = [...authorsForm.querySelectorAll('input, button')];
-    const automatic = event.submitter?.value === 'auto';
-    const selected = automatic ? null : [...authorsForm.querySelectorAll('input[name="sail_author"]:checked')].map((input) => input.value);
+    const automatic = event.submitter?.dataset.authorAction === 'default';
+    const selected = automatic ? null : [...group.querySelectorAll(`input[name="${role}_author"]:checked`)].map((input) => input.value);
     controls.forEach((control) => { control.disabled = true; });
     status.textContent = 'Saving...';
     status.dataset.tone = 'neutral';
     try {
-      await saveSailAuthors(authorsForm, selected);
+      await saveAuthorRole(authorsForm, role, selected);
       if (automatic) {
         const paper = state.publications.find((item) => String(item.id) === authorsForm.dataset.key);
-        const suggestions = suggestedSailAuthors(paper);
-        authorsForm.querySelectorAll('input[name="sail_author"]').forEach((input) => { input.checked = suggestions.includes(input.value); });
+        const suggestions = role === 'sail' ? suggestedSailAuthors(paper) : defaultCorrespondingAuthors(paper);
+        group.querySelectorAll(`input[name="${role}_author"]`).forEach((input) => { input.checked = suggestions.includes(input.value); });
       }
-      status.textContent = automatic ? 'Following People list. Live on Publications.' : `Saved ${selected.length} SAIL member${selected.length === 1 ? '' : 's'}. Live on Publications.`;
+      status.textContent = automatic ? (role === 'sail' ? 'Following People list. Live on Publications.' : 'Original selection restored. Live on Publications.') : `Saved ${selected.length} ${role === 'sail' ? 'SAIL member' : 'corresponding author'}${selected.length === 1 ? '' : 's'}. Live on Publications.`;
       status.dataset.tone = 'success';
     } catch (error) {
       status.textContent = error.message || 'Unable to save. Please try again.';
@@ -594,8 +608,8 @@ document.addEventListener('click', async (event) => {
 
 document.querySelector('[data-sail-authors-search]')?.addEventListener('input', filterSailAuthors);
 document.querySelector('[data-sail-authors-list]')?.addEventListener('change', (event) => {
-  if (!event.target.matches('input[name="sail_author"]')) return;
-  const status = event.target.closest('[data-sail-authors-form]').querySelector('.cms-sail-author-status');
+  if (!event.target.matches('input[name="sail_author"], input[name="corresponding_author"]')) return;
+  const status = event.target.closest('[data-author-role-group]').querySelector('.cms-sail-author-status');
   status.textContent = 'Unsaved changes';
   status.dataset.tone = 'neutral';
 });
